@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeonStride - Calzado del Futuro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login" class="login-box">
+    <h2>Acceso NeonStride</h2>
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="clave" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div id="contenido" class="oculto">
+    <div class="menu">
+      <a href="#" onclick="mostrar('inicio')">Inicio</a>
+      <a href="#" onclick="mostrar('productos')">Productos</a>
+      <a href="#" onclick="mostrar('carrito')">Carrito</a>
+      <a href="#" onclick="cerrarSesion()">Salir</a>
+    </div>
+
+    <section id="inicio" class="active">
+      <h2>NeonStride — Calzado del Futuro</h2>
+      <p>Explora una nueva generación de zapatos inteligentes, diseñados para un estilo de vida futurista.</p>
+    </section>
+
+    <section id="productos">
+      <h2>Nuestra Colección Tecnológica</h2>
+      <div class="productos-grid" id="gridProductos"></div>
+    </section>
+
+    <section id="carrito">
+      <h2>Tu Carrito de Compras</h2>
+      <div class="carrito-container">
+        <div id="lista-carrito"></div>
+
+        <div class="carrito-total">
+          Total: $<span id="total-carrito">0.00</span>
+        </div>
+
+        <!-- ===== Métodos de pago ===== -->
+        <div class="pago-box card">
+          <h3>Selecciona método de pago</h3>
+          <label><input type="radio" name="metodoPago" value="tarjeta" checked onchange="onPaymentMethodChange()"> Tarjeta (prueba)</label>
+          <label><input type="radio" name="metodoPago" value="contraentrega" onchange="onPaymentMethodChange()"> Contra entrega</label>
+          <label><input type="radio" name="metodoPago" value="recoger" onchange="onPaymentMethodChange()"> Recoger en tienda</label>
+
+          <!-- Formulario tarjeta (visible solo si se selecciona tarjeta) -->
+          <div id="tarjetaForm" class="tarjeta-form">
+            <p class="muted">Esta es una tarjeta de prueba; no se procesa pago real.</p>
+            <input id="cardNumber" placeholder="Número de tarjeta (16 dígitos)" maxlength="19">
+            <input id="cardName" placeholder="Nombre en la tarjeta">
+            <div class="row">
+              <input id="cardExp" placeholder="MM/AA" maxlength="5">
+              <input id="cardCVV" placeholder="CVV" maxlength="4">
+            </div>
+            <button class="btn small" onclick="saveCard()">Guardar tarjeta (prueba)</button>
+            <p id="cardSaved" class="muted"></p>
+          </div>
+
+          <!-- Opciones para recoger (ubicaciones) -->
+          <div id="recogerForm" class="recoger-form oculto">
+            <p>Elige la sucursal donde recogerás tu pedido:</p>
+            <select id="sucursalSelect">
+              <option value="Guatemala - Zona 10">Guatemala - Zona 10 (Centro Comercial Nova)</option>
+              <option value="Quetzaltenango - Centro">Quetzaltenango - Centro Comercial Xela Plaza</option>
+              <option value="Escuintla - Puerto">Escuintla - Plaza Marítima (Sucursal Sur)</option>
+              <option value="Antigua Guatemala - Tienda">Antigua Guatemala - Calle del Arco</option>
+              <option value="Cobán - Tienda">Cobán - Centro Comercial AltaVerde</option>
+            </select>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+            <button class="btn primary" onclick="mostrar('productos')">Seguir comprando</button>
+            <button class="btn primary" onclick="procesarPago()">Finalizar compra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2025 | NeonStride — Innovación y Estilo | Ingeniería en Sistemas</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
